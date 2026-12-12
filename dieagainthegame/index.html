@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DIE AGAIN: Tactical Zombie Annihilation</title>
+<meta name="description" content="Die Again: TZA is a top-down, mission-based horde survival game built in Unreal Engine 5, by SANMARCO Games.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0808;--panel:#151010;--line:#3a1a16;--ink:#f1e9e6;--mut:#b9a9a4;--red:#e03324;--ember:#ff8a3d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 Inter,system-ui,sans-serif;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+body>*{max-width:1040px;margin-inline:auto}
+img,video,iframe{max-width:100%}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;line-height:1.1;margin:0}
+a{color:var(--ember)}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font:700 1.05rem/1.2 Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.brand b{color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px}nav a{color:var(--mut);text-decoration:none;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;padding:36px 0 28px}
+.hero img{width:100%;border-radius:10px;border:1px solid var(--line);box-shadow:0 0 60px #e0332433}
+.hero h1{font-size:clamp(2rem,5.6vw,3.6rem);margin-bottom:16px}
+.hero p{color:var(--mut);margin:0 0 22px}
+.btn{display:inline-block;padding:12px 26px;background:var(--red);color:#fff;text-decoration:none;font:700 .95rem Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-radius:4px}
+.btn:hover{background:#ff4533}
+section{padding:34px 0;border-top:1px solid var(--line)}
+section>h2{font-size:clamp(1.5rem,3.6vw,2.2rem);margin-bottom:16px}
+section>h2:after{content:"";display:block;width:64px;height:3px;background:var(--red);margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.two img{width:100%;border-radius:10px;border:1px solid var(--line)}
+p{margin:0 0 1em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#000}
+.card div{padding:14px 16px}.card h3{font-size:1.05rem;margin-bottom:6px}.card small{color:var(--mut)}
+.card:hover{border-color:var(--red)}
+article{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:18px 0;padding:0}
+article>summary{cursor:pointer;list-style:none;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+article>summary::-webkit-details-marker{display:none}
+article>summary h3{font-size:1.25rem}article>summary small{color:var(--mut)}
+article>summary:after{content:"Read the post";color:var(--ember);font-size:.85rem;margin-top:6px}
+article[open]>summary:after{content:"Close"}
+.post{padding:0 20px 22px}.post h4{font:700 1.05rem Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase;margin:1.6em 0 .5em;color:var(--ember)}
+.post h5{font:600 1rem Inter,sans-serif;margin:1.2em 0 .3em}
+.post ul{margin:0 0 1em;padding-left:1.2em}.post li{margin:.2em 0}
+figure{margin:1.2em 0}figure img,figure video{width:100%;border-radius:8px;display:block}figcaption{color:var(--mut);font-size:.88rem;margin-top:6px}
+.vid{aspect-ratio:16/9;width:100%;border:0;border-radius:8px;background:#000}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+footer{padding:30px 0 40px;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+.back{display:inline-block;margin-top:6px;font-size:.85rem}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><a class="brand" href="#top">DIE AGAIN: <b>Tactical Zombie Annihilation</b></a>
+<nav><a href="#story">Story</a><a href="#news">News</a><a href="#about">About Us</a><a href="https://www.youtube.com/@DieAgainTZA" target="_blank" rel="noopener">YouTube</a><a href="https://www.sanmarcogames.com" target="_top">SANMARCO Games</a></nav></header>
+
+<div class="hero" id="top">
+<div><h1>Mercenaries Unite Against the Horde!</h1>
+<p>Dive into the thrilling world of DIE AGAIN: TACTICAL ZOMBIE ANNIHILATION, where mercenaries battle against hordes of zombies. Learn more about the game mechanics, story, and development updates by exploring our site.</p>
+<a class="btn" href="#story">Explore Now</a></div>
+<img src="https://static.wixstatic.com/media/d97ea1_f2a4eb7d1a734772a1f60ec0ce38617f~mv2.jpg" alt="Die Again: Tactical Zombie Annihilation key art" fetchpriority="high">
+</div>
+
+<section id="story"><h2>The Story</h2>
+<div class="two"><div>
+<p>Die Again:TZA is a top-down, mission-based horde survival game built in Unreal Engine 5. The gameplay is built around one core loop: survive under pressure -&gt; unlock temporary power -&gt; turn the fight around -&gt; survive again.</p>
+<p>The player is a human/cyborg operative chartered by various organizations to clear zombie-infested zones. It is single-player for now, with possible co-op later, but the current focus is entirely on building a strong single-player core loop, solid replayability, and a clear Early Access foundation.</p></div>
+<img src="https://static.wixstatic.com/media/d97ea1_3ad12d2d578e476f93aa2843bceb07cf~mv2.png" alt="Die Again gameplay" loading="lazy"></div></section>
+
+<section id="philosophy"><h2>Design Philosophy</h2>
+<p>A lot of horde survival games lean into complexity — larger tech trees, lots of stats, dozens of overlapping systems and heavier onboarding.</p>
+<p>We are deliberately going in the opposite direction - effectiveness through simplicity. We see this topic like gastronomy: some chefs pile on ingredients and spices hoping to impress; others pick a few quality ingredients and focus on how they combine. We want the game to be easy to understand, quick to get into, readable in motion, but still deep enough to reward mastery.</p></section>
+
+<section id="news"><h2>Latest News</h2>
+<div class="cards">
+<a class="card" href="#retrospelsmassan"><img src="https://static.wixstatic.com/media/d97ea1_5427d746e59e4b88b1885de30fc1666bf000.jpg" alt="" loading="lazy"><div><h3>Retrospelsmässan 2026</h3><small>Jean-Marc Fueri · Jun 8</small></div></a>
+<a class="card" href="#horde-ai"><img src="https://static.wixstatic.com/media/d97ea1_30654a8a640c464e87f398e589ff21b1~mv2.png" alt="" loading="lazy"><div><h3>Die Again: The Horde AI</h3><small>Jean-Marc Fueri · Mar 21</small></div></a>
+<a class="card" href="#behind-the-scenes"><img src="https://static.wixstatic.com/media/d97ea1_2427a06c765747dfa0dba064aaa882b0~mv2.png" alt="" loading="lazy"><div><h3>DIE AGAIN: Behind the Scenes</h3><small>Jean-Marc Fueri · Mar 10</small></div></a>
+<a class="card" href="#gameplay-insights"><img src="https://static.wixstatic.com/media/d97ea1_323b74afe6b0468d825d84df1ce572b1~mv2.png" alt="" loading="lazy"><div><h3>Unleashing the Chaos: Gameplay Insights</h3><small>Jean-Marc Fueri · Mar 10</small></div></a>
+</div>
+
+
+<article id="retrospelsmassan"><details><summary><h3>Retrospelsmässan 2026</h3><small>Jean-Marc Fueri · Jun 8 · Updated Jun 13 · 1 min read</small></summary><div class="post">
+<p>We showcased DieAgain:TZA at Retrospelsmässan in Gothenburg on May 31st!<br>It was a great event gathering retro videogame fans, the turn up was great and boy were we busy at the DieAgain booth! Thanks to Alexia and Johannes for helping out!</p>
+<p>We basically had players trying the game non stop from 10am when the doors opened till way past the 17:00 closing time!</p>
+<p>No one gave up playing before they either died or won (and quite a few managed to, someone even won on hard!) and we got overwhelmingly positive feedback.</p>
+<figure><video controls preload="metadata" poster="https://static.wixstatic.com/media/d97ea1_5427d746e59e4b88b1885de30fc1666bf000.jpg" src="https://video.wixstatic.com/video/d97ea1_5427d746e59e4b88b1885de30fc1666b/1080p/mp4/file.mp4"></video><figcaption>DieAgain:TZA at Retrospelmassan 2026</figcaption></figure>
+<p>The build held perfectly, not a single crash, no bugs that I wasn't already aware of :) and a lot of great feedback from the players who seemed to be having a great time with it. It was my first time showcasing the game and it is also my first proper game demo so this was a great experience. Seeing people playing and enjoying a game I spent hundreds of hours working on was a very special and rewarding feeling.</p>
+<p>I think we had around 30 players trying out the game!</p>
+<p>Out of those 16 of you were kind enough to answer a short survey and here is the result, 4.5/5!</p>
+<figure><img src="https://static.wixstatic.com/media/d97ea1_426dd539fd7b40d8aaadb80576db8c4b~mv2.png" alt="Survey result: 4.5/5" loading="lazy"></figure>
+<div class="gal">
+<figure><img src="https://static.wixstatic.com/media/d97ea1_dda2daa3fbbf40f38ec6edb02a5b1718~mv2.jpg" alt="Congrats to one of the winners!" loading="lazy"><figcaption>Congrats to one of the winners!</figcaption></figure>
+<figure><img src="https://static.wixstatic.com/media/d97ea1_b44bb9adf7fc4cfc9ea620f644f1f5eb~mv2.png" alt="" loading="lazy"><figcaption>There was good interest for the game, zombies didn't get a break from dying all day long!</figcaption></figure>
+<figure><img src="https://static.wixstatic.com/media/d97ea1_83e8f00237d0420786395ffd40f13453~mv2.png" alt="" loading="lazy"><figcaption>When you're tired of running away from zombies...</figcaption></figure>
+<figure><img src="https://static.wixstatic.com/media/d97ea1_0335e5974aa2449f8365cfaec58c052d~mv2.png" alt="" loading="lazy"><figcaption>Happy gamedev&amp;daughter!</figcaption></figure>
+<figure><img src="https://static.wixstatic.com/media/d97ea1_32a335cfbfab43108a5fe15f6ca78a80~mv2.png" alt="" loading="lazy"><figcaption>It was a long day for some people!</figcaption></figure>
+</div>
+<p>Check out all DieAgain videos on our YouTube channel:</p>
+<iframe class="vid" src="https://www.youtube.com/embed/TPAgGJYyRTc" title="Die Again video" loading="lazy" allowfullscreen></iframe>
+<p><a href="https://www.youtube.com/channel/UCgC5t1RxIxcLMxgRYW_V1EQ" target="_blank" rel="noopener">youtube.com/channel/UCgC5t1RxIxcLMxgRYW_V1EQ</a></p>
+</div></details></article>
+
+<article id="horde-ai"><details><summary><h3>Die Again: The Horde AI</h3><small>Jean-Marc Fueri · Mar 21 · 1 min read</small></summary><div class="post"><p>H</p></div></details></article>
+
+<article id="behind-the-scenes"><details><summary><h3>DIE AGAIN: Behind the Scenes</h3><small>Jean-Marc Fueri · Mar 10 · Updated Mar 21 · 1 min read</small></summary><div class="post">
+<p>The part of Die Again we are most excited about is something the player should not notice directly, but should feel in the quality of the experience.</p>
+<p>We are planning a data-driven balancing and testing layer using:</p>
+<ul><li>quantitative modeling</li><li>simulation</li><li>Reinforcement Learning</li><li>Imitation Learning</li><li>UE5 Learning Agents</li></ul>
+<p>In practical terms, this layer would help us with:</p>
+<h4>1. Difficulty and pacing tuning</h4>
+<p>Use quantitative / stochastic methods to understand how:</p>
+<ul><li>spawn rates</li><li>enemy health</li><li>weapon damage</li><li>cooldown timings</li><li>support systems</li></ul>
+<p>affect the player’s core pressure-to-power loop.</p>
+<p>We also plan adaptive support systems such as ammo or med-kit assistance based on how the player is actually performing.</p>
+<h4>2. Progression freshness</h4>
+<p>We want each new map to feel familiar, but not repetitive. RL / IL agents can help us test whether a level, map layout, or mission is actually producing different behaviors and strategies, instead of repeating the same solution.</p>
+<h4>3. Automated QA and repeated playtesting</h4>
+<p>RL / IL agents can support:</p>
+<ul><li>repeated automated playthroughs</li><li>exploit detection</li><li>difficulty spike detection</li><li>dominant strategy detection</li><li>balance validation across settings and maps</li></ul>
+<p>This is especially valuable for a two-person team.</p>
+</div></details></article>
+
+<article id="gameplay-insights"><details><summary><h3>Unleashing the Chaos: DIE AGAIN Gameplay Insights</h3><small>Jean-Marc Fueri · Mar 10 · Updated Mar 21 · 4 min read</small></summary><div class="post">
+<p>DIE AGAIN is not just another game; it’s an experience that challenges players to navigate a world filled with chaos and unpredictability. With its unique mechanics and immersive storytelling, it has captured the attention of gamers everywhere. In this blog post, we will explore the gameplay insights that make DIE AGAIN a standout title, providing you with practical tips and strategies to enhance your gaming experience.</p>
+<figure><img src="https://static.wixstatic.com/media/d97ea1_323b74afe6b0468d825d84df1ce572b1~mv2.png" alt="Base zombies and a Tank zombie" loading="lazy"><figcaption>The base zombies are in numbers but the taller "Tank" zombie on the left will soon become the real threat, they're fast and real bullet sponges.</figcaption></figure>
+<h4>Understanding the Core Mechanics</h4>
+<p>At the heart of DIE AGAIN lies a set of mechanics that define its gameplay. Understanding these mechanics is crucial for mastering the game.</p>
+<h5>Combat System</h5>
+<p>The combat system in DIE AGAIN is fast-paced and requires quick reflexes. Players can choose from a variety of weapons, each with its own strengths and weaknesses. Here are some key points to consider:</p>
+<ul><li><b>Weapon Variety:</b> Different weapons cater to different playstyles. For instance, melee weapons are effective in close combat, while ranged weapons allow for strategic distance attacks.</li>
+<li><b>Combo Attacks:</b> Mastering combo attacks can significantly increase your damage output. Practice chaining attacks to maximize effectiveness.</li>
+<li><b>Dodging and Blocking:</b> Timing is everything. Learning when to dodge or block can mean the difference between life and death in intense battles.</li></ul>
+<h5>Exploration and Environment</h5>
+<p>The game world is rich with detail and offers numerous opportunities for exploration. Here’s what you should keep in mind:</p>
+<ul><li><b>Hidden Areas:</b> Always be on the lookout for hidden paths and secret areas. These often contain valuable resources or lore that can enhance your understanding of the game.</li>
+<li><b>Environmental Hazards:</b> The environment itself can be a weapon. Use traps and obstacles to your advantage during combat situations.</li>
+<li><b>Dynamic Weather:</b> The weather can change unexpectedly, affecting visibility and gameplay. Adapt your strategies accordingly.</li></ul>
+<h4>Strategies for Success</h4>
+<p>To thrive in the chaotic world of DIE AGAIN, players need to adopt effective strategies. Here are some tried-and-true methods:</p>
+<h5>Resource Management</h5>
+<p>Managing your resources is vital for survival. Here’s how to do it effectively:</p>
+<ul><li><b>Inventory Management:</b> Keep track of your items and prioritize what you carry. Some items may be more useful in specific situations.</li>
+<li><b>Crafting:</b> Utilize crafting to create powerful items from the resources you gather. This can give you an edge in tough situations.</li>
+<li><b>Health Management:</b> Always keep an eye on your health. Use healing items wisely and know when to retreat to recover.</li></ul>
+<h5>Team Play</h5>
+<p>If you’re playing in a team, coordination is key. Here are some tips for effective teamwork:</p>
+<ul><li><b>Communication:</b> Use voice chat or in-game messaging to keep your team informed about enemy positions and strategies.</li>
+<li><b>Role Assignment:</b> Assign roles based on each player’s strengths. For example, designate a player as the healer or the scout.</li>
+<li><b>Support Each Other:</b> Always be ready to assist teammates in need. Whether it’s reviving a downed player or providing cover fire, teamwork can turn the tide of battle.</li></ul>
+<h4>The Importance of Storytelling</h4>
+<p>DIE AGAIN is not just about gameplay; it also weaves a compelling narrative that draws players in. Here’s why storytelling matters:</p>
+<h5>Immersion</h5>
+<p>A well-crafted story enhances immersion, making players feel more connected to the game world. The lore of DIE AGAIN is rich and layered, providing context for the chaos that unfolds.</p>
+<h5>Character Development</h5>
+<p>As players progress, they encounter various characters that add depth to the narrative. Engaging with these characters can reveal hidden quests and unlock new gameplay elements.</p>
+<h5>Emotional Engagement</h5>
+<p>The emotional stakes in DIE AGAIN are high. Players often find themselves invested in the outcomes of their choices, which adds a layer of complexity to the gameplay.</p>
+<h4>Tips for New Players</h4>
+<p>If you’re new to DIE AGAIN, here are some essential tips to help you get started:</p>
+<ul><li><b>Take Your Time:</b> Don’t rush through the game. Take the time to explore and understand the mechanics.</li>
+<li><b>Learn from Mistakes:</b> Expect to die often. Each death is a learning opportunity that can help you improve your strategies.</li>
+<li><b>Join the Community:</b> Engage with other players online. Forums and social media groups can provide valuable insights and tips.</li></ul>
+<h4>Advanced Techniques</h4>
+<p>For seasoned players looking to elevate their gameplay, consider these advanced techniques:</p>
+<h5>Speedrunning</h5>
+<p>If you’re interested in speedrunning, mastering the game’s mechanics is crucial. Here are some tips:</p>
+<ul><li><b>Route Optimization:</b> Study the game’s maps to find the fastest routes.</li>
+<li><b>Practice:</b> Repeatedly practice sections of the game to improve your speed and efficiency.</li>
+<li><b>Timing:</b> Keep track of your time and set personal records to challenge yourself.</li></ul>
+<h5>Competitive Play</h5>
+<p>For those interested in competitive play, honing your skills is essential. Here’s how to prepare:</p>
+<ul><li><b>Study Opponents:</b> Watch gameplay videos of top players to learn their strategies.</li>
+<li><b>Practice Under Pressure:</b> Engage in matches that simulate competitive environments to build your skills.</li>
+<li><b>Stay Updated:</b> Keep an eye on game updates and patches, as these can affect gameplay balance.</li></ul>
+<h4>Community and Support</h4>
+<p>The DIE AGAIN community is vibrant and supportive. Engaging with fellow players can enhance your experience. Here’s how to connect:</p>
+<ul><li><b>Forums:</b> Join online forums dedicated to DIE AGAIN to share tips and strategies.</li>
+<li><b>Social Media:</b> Follow the game’s official social media channels for updates and community events.</li>
+<li><b>Events:</b> Participate in community events or tournaments to meet other players and showcase your skills.</li></ul>
+<h4>Conclusion</h4>
+<p>DIE AGAIN offers a unique blend of chaos, strategy, and storytelling that keeps players coming back for more. By understanding the core mechanics, adopting effective strategies, and engaging with the community, you can enhance your gameplay experience. Whether you’re a newcomer or a seasoned player, there’s always something new to discover in this dynamic world. So gear up, dive in, and unleash the chaos!</p>
+</div></details></article>
+</section>
+
+<section id="about"><h2>About Us</h2>
+<div class="two"><p>DIE AGAIN: TACTICAL ZOMBIE ANNIHILATION immerses players in a post-apocalyptic world where mercenaries are humanity's last hope. Fight through a zombie-infested Earth to help survivors return after fleeing to space. Join us on this exhilarating adventure!</p>
+<img src="https://static.wixstatic.com/media/d97ea1_3a212dec69754679ae84e2b4df500d92~mv2.jpg" alt="DieAgain banner" loading="lazy"></div>
+<p style="margin-top:18px">Get in touch: <a href="mailto:dieagainthegame@gmail.com">dieagainthegame@gmail.com</a></p></section>
+
+<footer><span>© 2026 DIE AGAIN: TACTICAL ZOMBIE ANNIHILATION · a SANMARCO Games title</span>
+<span><a href="mailto:dieagainthegame@gmail.com">dieagainthegame@gmail.com</a> · <a href="https://www.youtube.com/@DieAgainTZA" target="_blank" rel="noopener">YouTube @DieAgainTZA</a></span></footer>
+<script>
+// deep links to a post (#retrospelsmassan etc.) open that post
+function openFromHash(){var id=location.hash.slice(1),a=id&&document.getElementById(id);if(a&&a.tagName==='ARTICLE'){var d=a.querySelector('details');if(d){d.open=true;a.scrollIntoView()}}}
+addEventListener('hashchange',openFromHash);openFromHash();
+</script>
+</body></html>
