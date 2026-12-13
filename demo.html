@@ -3738,7 +3738,7 @@ if(TRIAL){
 // No menu, no score posting. The game itself is the normal web build; this block only runs when the address asks for it.
 const EMB=true?{t:0,cap:120,end:false,cd:0,on:false}:null;
 if(EMB){try{
- const WAIT=/[?&]wait\b/.test(location.search);if(WAIT)EMB.cap=300;
+ const WAIT=/[?&]wait\b/.test(location.search);if(WAIT||/[?&]long\b/.test(location.search))EMB.cap=300;
  // arcade-demo only: arrows + hands on both sides of the board showing the drag-to-rotate gesture (fades once the player rotates)
  {const d0=draw;window.draw=function(){d0.apply(this,arguments);try{rotHint()}catch(e){}}}
  function rotHint(){

@@ -262,7 +262,7 @@ function mobFS(){if(!(window.matchMedia&&matchMedia('(max-width:760px)').matches
  var fr=document.documentElement.lang==='fr';
  var d=document.createElement('div');d.className='idle';d.id='demoGoBox';
  var b=document.createElement('b');b.textContent=fr?'PRÊT !':'READY!';
- var a=document.createElement('a');a.id='demoGo';a.className='btn try';a.target='_blank';a.rel='noopener';a.href=demoSrc().replace('&wait','');a.textContent=fr?'▶ JOUER EN PLEIN ÉCRAN':'▶ TAP TO PLAY';
+ var a=document.createElement('a');a.id='demoGo';a.className='btn try';a.target='_blank';a.rel='noopener';a.href=demoSrc().replace('&wait','&long');a.textContent=fr?'▶ JOUER EN PLEIN ÉCRAN':'▶ TAP TO PLAY';
  var t=document.createElement('i');t.textContent=fr?'S\u2019ouvre dans un nouvel onglet':'Opens full screen in a new tab';
  d.appendChild(b);d.appendChild(a);d.appendChild(t);crt.appendChild(d);return true}
 function power(){idle.remove();crt.classList.add('on');if(mobFS())return;bootSnd();
