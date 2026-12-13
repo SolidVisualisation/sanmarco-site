@@ -259,11 +259,12 @@ coin.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.p
 function insert(){if(used)return;used=true;slot.classList.remove('glow');coin.classList.remove('hint');var c=ctr(coin),t=ctr(slot);dx+=t[0]-c[0];dy+=t[1]-c[1];coin.style.animation='none';coin.style.transition='transform .25s';coin.style.transform='translate('+dx+'px,'+dy+'px)';setTimeout(function(){coin.classList.add('gone')},230);coinSnd();setTimeout(power,600)}
 var goOk=false;function sendGo(f){goOk=false;var n=0;(function g(){if(goOk||!f.isConnected||n++>150)return;try{f.contentWindow.postMessage({sqx:'go'},'*')}catch(_){}setTimeout(g,700)})()}
 function mobFS(){if(!(window.matchMedia&&matchMedia('(max-width:760px)').matches))return false;
- var o=document.createElement('div');o.id='demoFS';
- var f=document.createElement('iframe');f.id='demoF';f.title='SQUARIT demo';f.setAttribute('allow','autoplay; fullscreen; gamepad');f.src=demoSrc();
- var x=document.createElement('button');x.id='demoX';x.type='button';x.setAttribute('aria-label','Close');x.textContent='\u2715';x.onclick=function(){shutdown()};
- o.appendChild(f);o.appendChild(x);document.body.appendChild(o);
- setTimeout(function(){sendGo(f)},900);return true}
+ var fr=document.documentElement.lang==='fr';
+ var d=document.createElement('div');d.className='idle';d.id='demoGoBox';
+ var b=document.createElement('b');b.textContent=fr?'PRÊT !':'READY!';
+ var a=document.createElement('a');a.id='demoGo';a.className='btn try';a.target='_blank';a.rel='noopener';a.href=demoSrc().replace('&wait','');a.textContent=fr?'▶ JOUER EN PLEIN ÉCRAN':'▶ TAP TO PLAY';
+ var t=document.createElement('i');t.textContent=fr?'S\u2019ouvre dans un nouvel onglet':'Opens full screen in a new tab';
+ d.appendChild(b);d.appendChild(a);d.appendChild(t);crt.appendChild(d);return true}
 function power(){idle.remove();crt.classList.add('on');if(mobFS())return;bootSnd();
  var f=document.createElement('iframe');f.id='demoF';f.title='SQUARIT demo';f.setAttribute('allow','autoplay; fullscreen; gamepad');f.src=demoSrc();crt.appendChild(f);
  var b=document.createElement('div');b.className='boot';crt.appendChild(b);
