@@ -1,0 +1,26 @@
+appcert present: True
+overall WARNING
+PASS | Install signed driver and executable files | opt TRUE | 
+PASS | User account control run level | opt TRUE | 
+PASS | Application count | opt TRUE | 
+PASS | App manifest | opt FALSE | 
+PASS | File association verbs | opt TRUE | 
+PASS | Registry checks | opt TRUE | 
+PASS | Enterprise Features | opt FALSE | 
+PASS | Resource Packages | opt FALSE | 
+PASS | Banned file analyzer | opt FALSE | 
+PASS | Private code signing | opt FALSE | 
+PASS | App resources | opt TRUE | 
+PASS | Branding | opt FALSE | 
+PASS | Debug configuration | opt TRUE | 
+PASS | Special use capabilities | opt FALSE | 
+PASS | ExclusiveTo attribute | opt FALSE | 
+PASS | Type location | opt FALSE | 
+PASS | Type name case-sensitivity | opt FALSE | 
+PASS | Type name correctness | opt FALSE | 
+PASS | General metadata correctness | opt TRUE | 
+PASS | Properties | opt FALSE | 
+PASS | Archive files usage | opt TRUE | 
+FAIL | Blocked executables | opt TRUE | File C:\Program Files\WindowsApps\SANMARCOGAMES.DUSTROADTEST_1.0.0.0_x64__e845zp2mq71m2\app\DustRoad.exe contains a reference to a "Launch Process" related API kernel32.dll!CreateProcessW ; File chrome_100_percent.pak contains a blocked executable reference to "CSi". ; File chrome_200_percent.pak contains a blocked executable reference to "ReG". ; File chrome_200_percent.pak contains a blocked executable reference to "CSi".
+PASS | Platform appropriate files | opt TRUE | 
+WARNING | DPIAwarenessValidation | opt FALSE | Failed to process the binary C:\Program Files\WindowsApps\SANMARCOGAMES.DUSTROADTEST_1.0.0.0_x64__e845zp2mq71m2\app\DustRoad.exe. ; The app SANMARCOGAMES.DUSTROADTEST_1.0.0.0_x64__e845zp2mq71m2 is not DPI Aware.

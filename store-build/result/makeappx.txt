@@ -1,0 +1,5 @@
+Extracting file Assets\Wide310x150Logo.scale-400.png to \\?\D:\a\sanmarco-site\sanmarco-site\out\unpacked\Assets\Wide310x150Logo.scale-400.png
+
+Package extraction succeeded.
+
+exit 0

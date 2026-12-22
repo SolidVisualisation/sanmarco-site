@@ -1,0 +1,21 @@
+installed
+
+Name              : SANMARCOGAMES.DUSTROADTEST
+Publisher         : CN=DustRoadTest
+Architecture      : X64
+ResourceId        : 
+Version           : 1.0.0.0
+PackageFullName   : SANMARCOGAMES.DUSTROADTEST_1.0.0.0_x64__e845zp2mq71m2
+InstallLocation   : C:\Program Files\WindowsApps\SANMARCOGAMES.DUSTROADTEST_1.0.0.0_x64__e845zp2mq71m2
+IsFramework       : False
+PackageFamilyName : SANMARCOGAMES.DUSTROADTEST_e845zp2mq71m2
+PublisherId       : e845zp2mq71m2
+IsResourcePackage : False
+IsBundle          : False
+IsDevelopmentMode : False
+NonRemovable      : False
+IsPartiallyStaged : False
+SignatureKind     : Developer
+Status            : Ok
+
+
