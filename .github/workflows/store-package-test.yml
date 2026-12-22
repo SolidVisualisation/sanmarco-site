@@ -22,7 +22,7 @@ jobs:
         run: |
           mkdir out | Out-Null
           '{"identityName":"SANMARCOGAMES.DUSTROADTEST","publisher":"CN=DustRoadTest","publisherDisplayName":"SANMARCOGAMES","displayName":"DUST ROAD"}' | Set-Content id.json
-          node store-build/tools/build-store.mjs zombiesurvivaltest/index.html w/dist/win-unpacked id.json 1.0.0 out/test.msix
+          Copy-Item zombiesurvivaltest/music store-build/game/music -Recurse -Force; node store-build/tools/build-store.mjs store-build/game/index.html w/dist/win-unpacked id.json 1.0.0 out/test.msix
       - name: Check, install and start
         run: |
           $r = 'store-build/result'; mkdir $r -Force | Out-Null

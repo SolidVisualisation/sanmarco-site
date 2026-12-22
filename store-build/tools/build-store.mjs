@@ -14,7 +14,13 @@ fs.renameSync(path.join(pkg, 'app', 'DUST ROAD.exe'), path.join(pkg, 'app', 'Dus
 fs.mkdirSync(path.join(app, 'game'), { recursive: true });
 fs.copyFileSync(path.join(here, '../electron/main.js'), path.join(app, 'main.js'));
 fs.writeFileSync(path.join(app, 'package.json'), JSON.stringify({ name: 'dust-road', productName: 'DUST ROAD', version, author: 'SanMarcoGames', main: 'main.js' }, null, 2));
-fs.copyFileSync(game, path.join(app, 'game/index.html')); fs.copyFileSync(path.join(here, '../electron/icon.png'), path.join(app, 'game/icon.png'));
+fs.copyFileSync(game, path.join(app, 'game/index.html'));
+// songs are separate files in music/ next to the page: take exactly the ones the page names, and stop if one is missing
+const songs = [...new Set(fs.readFileSync(game, 'utf8').match(/[\w-]+\.mp3/g) || [])];
+if (songs.length) fs.mkdirSync(path.join(app, 'game/music'));
+for (const f of songs) fs.copyFileSync(path.join(path.dirname(game), 'music', f), path.join(app, 'game/music', f));
+console.log('songs:', songs.join(', ') || 'none');
+ fs.copyFileSync(path.join(here, '../electron/icon.png'), path.join(app, 'game/icon.png'));
 await asar.createPackage(app, path.join(pkg, 'app/resources/app.asar'));
 fs.cpSync(path.join(here, '../tiles'), path.join(pkg, 'Assets'), { recursive: true });
 const x = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
