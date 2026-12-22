@@ -1,0 +1,3 @@
+{ "name": "dust-road", "productName": "DUST ROAD", "version": "1.0.0", "description": "DUST ROAD - zombie survival shooter", "author": "SanMarcoGames", "main": "main.js",
+  "build": { "appId": "com.sanmarcogames.dustroad", "productName": "DUST ROAD", "copyright": "SanMarcoGames 2026", "files": ["main.js"], "win": { "target": "dir", "icon": "icon.png" } },
+  "devDependencies": { "electron": "45.8.2", "electron-builder": "^26.18.0" } }

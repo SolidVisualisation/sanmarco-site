@@ -1,0 +1,56 @@
+name: Store package test
+on:
+  push:
+    branches: [claude/project-thread-lcbsgg]
+    paths: ['store-build/**', '.github/workflows/store-package-test.yml']
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the app folder
+        run: |
+          mkdir w | Out-Null; cp store-build/wrapper.json w/package.json; cp store-build/electron/* w/
+          cd w; npm install --no-audit --no-fund; npx electron-builder --win dir --x64
+          cd ../store-build; npm install --no-audit --no-fund
+      - name: Pack
+        run: |
+          mkdir out | Out-Null
+          '{"identityName":"SANMARCOGAMES.DUSTROADTEST","publisher":"CN=DustRoadTest","publisherDisplayName":"SANMARCOGAMES","displayName":"DUST ROAD"}' | Set-Content id.json
+          node store-build/tools/build-store.mjs zombiesurvivaltest/index.html w/dist/win-unpacked id.json 1.0.0 out/test.msix
+      - name: Check, install and start
+        run: |
+          $r = 'store-build/result'; mkdir $r -Force | Out-Null
+          $kit = Get-ChildItem 'C:/Program Files (x86)/Windows Kits/10/bin' -Directory | ? { Test-Path "$($_.FullName)/x64/makeappx.exe" } | Sort-Object Name | Select-Object -Last 1
+          $bin = "$($kit.FullName)/x64"
+          & "$bin/makeappx.exe" unpack /p out/test.msix /d out/unpacked /o 2>&1 | Select-Object -Last 4 | Tee-Object "$r/makeappx.txt"; "exit $LASTEXITCODE" | Add-Content "$r/makeappx.txt"
+          $c = New-SelfSignedCertificate -Type Custom -Subject 'CN=DustRoadTest' -KeyUsage DigitalSignature -CertStoreLocation Cert:/CurrentUser/My -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3','2.5.29.19={text}')
+          Export-Certificate -Cert $c -FilePath out/c.cer | Out-Null; Import-Certificate -FilePath out/c.cer -CertStoreLocation Cert:/LocalMachine/TrustedPeople | Out-Null; Import-Certificate -FilePath out/c.cer -CertStoreLocation Cert:/LocalMachine/Root | Out-Null
+          & "$bin/signtool.exe" sign /fd SHA256 /sha1 $c.Thumbprint out/test.msix 2>&1 | Tee-Object "$r/sign.txt"
+          try { Add-AppxPackage -Path out/test.msix -ErrorAction Stop; 'installed' | Set-Content "$r/install.txt" } catch { $_ | Out-String | Set-Content "$r/install.txt" }
+          $p = Get-AppxPackage SANMARCOGAMES.DUSTROADTEST; $p | Out-String | Add-Content "$r/install.txt"
+          if ($p) {
+            Start-Process "shell:AppsFolder\$($p.PackageFamilyName)!DustRoad"; Start-Sleep 60
+            Get-Process DustRoad -ErrorAction SilentlyContinue | Format-Table Id, MainWindowTitle, @{n='MB';e={[int]($_.WorkingSet64/1MB)}} | Out-String | Set-Content "$r/process.txt"
+            Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen(0, 0, 0, 0, $bmp.Size); $bmp.Save("$PWD/$r/screen.png")
+          }
+          $ack = 'C:/Program Files (x86)/Windows Kits/10/App Certification Kit/appcert.exe'
+          "appcert present: $(Test-Path $ack)" | Set-Content "$r/appcert.txt"
+          if ($p -and (Test-Path $ack)) {
+            Get-Process DustRoad -ErrorAction SilentlyContinue | Stop-Process -Force
+            $j = Start-Process $ack -ArgumentList "test -packagefullname $($p.PackageFullName) -reportoutputpath `"$PWD\out\report.xml`"" -PassThru -NoNewWindow
+            if (-not $j.WaitForExit(600000)) { $j.Kill(); 'timed out' | Add-Content "$r/appcert.txt" }
+            if (Test-Path out/report.xml) { [xml]$x = Get-Content out/report.xml; "overall $($x.REPORT.OVERALL_RESULT)" | Add-Content "$r/appcert.txt"; $x.SelectNodes('//TEST') | % { "$($_.RESULT.InnerText) | $($_.NAME) | opt $($_.OPTIONAL) | $(($_.MESSAGES.MESSAGE.TEXT | Select-Object -First 4) -join ' ; ')" } | Add-Content "$r/appcert.txt" }
+          }
+      - name: Save the result
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add store-build/result; git commit -m 'Store package test result'; git push
