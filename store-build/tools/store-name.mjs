@@ -7,7 +7,8 @@ let left = 0, done = 0;
 for (const f of files) {
   const a = fs.readFileSync(f, 'utf8');
   const b = a.replace(/<title>[^<]*<\/title>/, f.endsWith('template.html') ? `<title>${FULL}</title>` : '$&')
-    .replaceAll('zombie survival shooter', 'zombie escape').replaceAll("app ? 'DUST ROAD'", `app ? '${FULL}'`);
+    .replaceAll('zombie survival shooter', 'zombie escape').replaceAll("app ? 'DUST ROAD'", `app ? '${FULL}'`)
+    .replace("f.title = 'DUST ROAD'", "f.ariaLabel = 'DUST ROAD'"); // a title shows as a tooltip over the game when the mouse rests
   if (a !== b) { fs.writeFileSync(f, b); done++; }
   if (/zombie survival shooter/i.test(b)) left++;
 }
