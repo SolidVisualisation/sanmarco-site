@@ -40,7 +40,7 @@ jobs:
             Add-Type -AssemblyName System.Windows.Forms, System.Drawing
             $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
             [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen(0, 0, 0, 0, $bmp.Size); $bmp.Save("$PWD/$r/screen.png")
-            $w = New-Object -ComObject WScript.Shell; $null = $w.AppActivate('DUST ROAD'); Start-Sleep 1; $w.SendKeys('{ENTER}'); Start-Sleep 3; $w.SendKeys('{ENTER}'); Start-Sleep 150
+            $w = New-Object -ComObject WScript.Shell; $null = $w.AppActivate('DUST ROAD'); Start-Sleep 1; $w.SendKeys('{ENTER}'); Start-Sleep 3; Add-Type -Name M -Namespace W -MemberDefinition '[DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, uint d, System.UIntPtr e);'; $null = [W.M]::SetCursorPos(890, 560); Start-Sleep 1; [W.M]::mouse_event(2,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 120; [W.M]::mouse_event(4,0,0,0,[UIntPtr]::Zero); Start-Sleep 150
             $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
             [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen(0, 0, 0, 0, $bmp.Size); $bmp.Save("$PWD/$r/screen-level1.png")
           }
