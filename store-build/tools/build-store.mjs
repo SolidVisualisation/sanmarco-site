@@ -13,6 +13,7 @@ fs.cpSync(win, path.join(pkg, 'app'), { recursive: true });
 fs.renameSync(path.join(pkg, 'app', 'DUST ROAD.exe'), path.join(pkg, 'app', 'DustRoad.exe'));
 fs.mkdirSync(path.join(app, 'game'), { recursive: true });
 fs.copyFileSync(path.join(here, '../electron/main.js'), path.join(app, 'main.js'));
+fs.copyFileSync(path.join(here, '../electron/preload.js'), path.join(app, 'preload.js'));
 fs.writeFileSync(path.join(app, 'package.json'), JSON.stringify({ name: 'dust-road', productName: 'DUST ROAD', version, author: 'SanMarcoGames', main: 'main.js' }, null, 2));
 fs.copyFileSync(game, path.join(app, 'game/index.html'));
 // songs are separate files in music/ next to the page: take exactly the ones the page names, and stop if one is missing
@@ -36,7 +37,7 @@ fs.writeFileSync(path.join(pkg, 'AppxManifest.xml'), `<?xml version="1.0" encodi
   <Resources><Resource Language="en-us"/></Resources>
   <Applications>
     <Application Id="DustRoad" Executable="app\\DustRoad.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements DisplayName="${x(id.displayName)}" Description="Zombie survival shooter" BackgroundColor="#0b0705" Square150x150Logo="Assets\\Square150x150Logo.png" Square44x44Logo="Assets\\Square44x44Logo.png">
+      <uap:VisualElements DisplayName="${x(id.displayName)}" Description="Top-down zombie survival shooter" BackgroundColor="#0b0705" Square150x150Logo="Assets\\Square150x150Logo.png" Square44x44Logo="Assets\\Square44x44Logo.png">
         <uap:DefaultTile Wide310x150Logo="Assets\\Wide310x150Logo.png" Square310x310Logo="Assets\\LargeTile.png" Square71x71Logo="Assets\\SmallTile.png"/>
       </uap:VisualElements>
     </Application>
