@@ -40,6 +40,9 @@ jobs:
             Add-Type -AssemblyName System.Windows.Forms, System.Drawing
             $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
             [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen(0, 0, 0, 0, $bmp.Size); $bmp.Save("$PWD/$r/screen.png")
+            $w = New-Object -ComObject WScript.Shell; $null = $w.AppActivate('DUST ROAD'); Start-Sleep 1; $w.SendKeys('{ENTER}'); Start-Sleep 150
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen(0, 0, 0, 0, $bmp.Size); $bmp.Save("$PWD/$r/screen-level1.png")
           }
           $ack = 'C:/Program Files (x86)/Windows Kits/10/App Certification Kit/appcert.exe'
           "appcert present: $(Test-Path $ack)" | Set-Content "$r/appcert.txt"
